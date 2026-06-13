@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+ <head><script src="/_sdk/telemetry_sdk.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gayathri Jaggumahanthi - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+    * {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(139, 90, 43, 0.3); }
+      50% { box-shadow: 0 0 30px rgba(139, 90, 43, 0.6); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -1000px 0; }
+      100% { background-position: 1000px 0; }
+    }
+    .gradient-accent {
+      background: linear-gradient(135deg, #6b4423 0%, #8b5a2b 50%, #a0826d 100%);
+      animation: fadeInUp 0.8s ease-out;
+    }
+    .section-divider {
+      border-top: 2px solid #d4c5a9;
+    }
+    .skill-badge {
+      background: linear-gradient(135deg, #f5f1e8 0%, #faf6f1 100%);
+      border: 2px solid #c9b8a0;
+      color: #6b4423;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      animation: fadeInUp 0.6s ease-out backwards;
+    }
+    .skill-badge:nth-child(1) { animation-delay: 0.1s; }
+    .skill-badge:nth-child(2) { animation-delay: 0.2s; }
+    .skill-badge:nth-child(3) { animation-delay: 0.3s; }
+    .skill-badge:nth-child(4) { animation-delay: 0.4s; }
+    .skill-badge:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(107, 68, 35, 0.25);
+      background: linear-gradient(135deg, #e8dcc8 0%, #f0e9de 100%);
+      border-color: #8b5a2b;
+    }
+    .experience-card {
+      border-left: 5px solid #8b5a2b;
+      background: linear-gradient(to right, rgba(139, 90, 43, 0.08), transparent);
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: slideInLeft 0.6s ease-out backwards;
+      position: relative;
+      overflow: hidden;
+    }
+    .experience-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    .experience-card:hover::before {
+      left: 100%;
+    }
+    .experience-card:hover {
+      box-shadow: 0 12px 28px rgba(107, 68, 35, 0.2);
+      transform: translateX(8px);
+      background: linear-gradient(to right, rgba(139, 90, 43, 0.12), transparent);
+    }
+    .cert-badge {
+      background: linear-gradient(135deg, #faf6f1 0%, #f5f1e8 100%);
+      border: 2px solid #d4c5a9;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: fadeInUp 0.6s ease-out backwards;
+      position: relative;
+    }
+    .cert-badge:nth-child(1) { animation-delay: 0.1s; }
+    .cert-badge:nth-child(2) { animation-delay: 0.2s; }
+    .cert-badge:nth-child(3) { animation-delay: 0.3s; }
+    .cert-badge:nth-child(4) { animation-delay: 0.4s; }
+    .cert-badge:nth-child(5) { animation-delay: 0.5s; }
+    .cert-badge:nth-child(6) { animation-delay: 0.6s; }
+    .cert-badge:nth-child(7) { animation-delay: 0.7s; }
+    .cert-badge:hover {
+      border-color: #8b5a2b;
+      box-shadow: 0 12px 24px rgba(107, 68, 35, 0.25);
+      transform: translateY(-6px) scale(1.05);
+      background: linear-gradient(135deg, #f0e9de 0%, #e8dcc8 100%);
+    }
+    .project-card {
+      transition: all 0.35s ease;
+      animation: fadeInUp 0.6s ease-out backwards;
+    }
+    .project-card:nth-child(1) { animation-delay: 0.1s; }
+    .project-card:nth-child(2) { animation-delay: 0.2s; }
+    .project-card:nth-child(3) { animation-delay: 0.3s; }
+    .project-card:nth-child(4) { animation-delay: 0.4s; }
+    .project-card:hover {
+      box-shadow: 0 16px 32px rgba(107, 68, 35, 0.15);
+      transform: translateY(-8px);
+      border-color: #8b5a2b;
+    }
+    .section-title {
+      animation: slideInLeft 0.6s ease-out;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #8b5a2b, #a0826d);
+      border-radius: 2px;
+    }
+    .btn-primary {
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(139, 90, 43, 0.2);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(139, 90, 43, 0.35);
+    }
+    .btn-secondary {
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full bg-white" id="html-element">
+  <div class="w-full h-full bg-white" id="body-element">
+   <!-- Navigation -->
+   <nav class="fixed top-0 w-full bg-gradient-to-r from-stone-50 to-amber-50 shadow-lg z-50 border-b-4 border-amber-900" id="navbar">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+     <h1 class="text-2xl font-bold bg-gradient-to-r from-amber-900 to-yellow-800 bg-clip-text text-transparent">Gayathri</h1>
+     <div class="flex gap-8">
+      <a href="#home" class="text-amber-900 hover:text-amber-700 font-semibold transition">Home</a> <a href="#about" class="text-amber-900 hover:text-amber-700 font-semibold transition">About</a> <a href="#education" class="text-amber-900 hover:text-amber-700 font-semibold transition">Education</a> <a href="#skills" class="text-amber-900 hover:text-amber-700 font-semibold transition">Skills</a> <a href="#internships" class="text-amber-900 hover:text-amber-700 font-semibold transition">Internships</a> <a href="#projects" class="text-amber-900 hover:text-amber-700 font-semibold transition">Projects</a> <a href="#contact" class="text-amber-900 hover:text-amber-700 font-semibold transition">Contact</a>
+     </div>
+    </div>
+   </nav><!-- Home Section -->
+   <section id="home" class="pt-32 pb-20 px-6 w-full gradient-accent text-white">
+    <div class="max-w-6xl mx-auto text-center">
+     <h1 class="text-6xl font-bold mb-4">Gayathri Jaggumahanthi</h1>
+     <p id="hero-title" class="text-2xl font-light mb-2">Computer Science Engineering Student</p>
+     <p id="hero-tagline" class="text-xl mb-8 opacity-90">Java &amp; SQL Enthusiast | Aspiring Software Engineer</p>
+     <div class="flex gap-4 justify-center">
+      <a href="#projects" class="bg-amber-100 text-amber-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-100 transition shadow-md btn-primary">View Projects</a> <a href="#contact" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-amber-900 transition btn-secondary">Contact Me</a>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-20 px-6 w-full bg-gradient-to-b from-amber-50 to-white">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-amber-900 mb-6 section-title">About Me</h2>
+     <p id="about-text" class="text-lg text-amber-900 leading-relaxed">Computer Science Engineering student with a strong foundation in Java, SQL, Object-Oriented Programming, and Data Structures &amp; Algorithms concepts. Passionate about software development and problem-solving. Interested in building real-world applications and continuously improving technical skills through internships, projects, and self-learning.</p>
+     <div class="mt-8 flex gap-6">
+      <div class="flex items-center gap-3">
+       <i data-lucide="mail" class="text-amber-700" style="width: 24px; height: 24px;"></i> <a href="mailto:jaggumahanthi.gayathri@gmail.com" class="text-amber-700 hover:text-amber-900 hover:underline font-semibold">jaggumahanthi.gayathri@gmail.com</a>
+      </div>
+      <div class="flex items-center gap-3">
+       <i data-lucide="phone" class="text-amber-700" style="width: 24px; height: 24px;"></i> <span class="text-amber-900 font-semibold">9493134929</span>
+      </div>
+     </div>
+    </div>
+   </section><!-- Education Section -->
+   <section id="education" class="py-20 px-6 w-full bg-amber-100 section-divider">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-amber-900 mb-12 section-title">Education</h2>
+     <div class="space-y-8">
+      <div class="bg-gradient-to-r from-amber-50 to-yellow-50 p-6 rounded-lg shadow-md border-l-4 border-amber-900">
+       <h3 class="text-xl font-bold text-amber-900">B.Tech in Computer Science and Engineering</h3>
+       <p class="text-amber-800 font-semibold">CGPA: 8.26</p>
+       <p class="text-amber-700">NSRIET | 2023 – Present</p>
+      </div>
+      <div class="bg-gradient-to-r from-amber-50 to-yellow-50 p-6 rounded-lg shadow-md border-l-4 border-amber-900">
+       <h3 class="text-xl font-bold text-amber-900">Intermediate</h3>
+       <p class="text-amber-800 font-semibold">87%</p>
+       <p class="text-amber-700">Narayana Junior College | 2023</p>
+      </div>
+      <div class="bg-gradient-to-r from-amber-50 to-yellow-50 p-6 rounded-lg shadow-md border-l-4 border-amber-900">
+       <h3 class="text-xl font-bold text-amber-900">SSC</h3>
+       <p class="text-amber-800 font-semibold">99%</p>
+       <p class="text-amber-700">Mahathi High School | 2021</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Skills Section -->
+   <section id="skills" class="py-20 px-6 w-full bg-gradient-to-b from-white to-amber-50">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-amber-900 mb-12 section-title">Skills</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div>
+       <h3 class="text-xl font-bold text-amber-900 mb-4">Programming Languages</h3>
+       <div class="flex flex-wrap gap-3">
+        <span class="skill-badge px-4 py-2 rounded-full">Java</span> <span class="skill-badge px-4 py-2 rounded-full">SQL</span> <span class="skill-badge px-4 py-2 rounded-full">Python (Basic)</span>
+       </div>
+      </div>
+      <div>
+       <h3 class="text-xl font-bold text-amber-900 mb-4">Web Technologies</h3>
+       <div class="flex flex-wrap gap-3">
+        <span class="skill-badge px-4 py-2 rounded-full">HTML</span> <span class="skill-badge px-4 py-2 rounded-full">CSS</span> <span class="skill-badge px-4 py-2 rounded-full">JavaScript (Basic)</span>
+       </div>
+      </div>
+      <div>
+       <h3 class="text-xl font-bold text-amber-900 mb-4">Core Concepts</h3>
+       <div class="flex flex-wrap gap-3">
+        <span class="skill-badge px-4 py-2 rounded-full">OOP</span> <span class="skill-badge px-4 py-2 rounded-full">DSA</span> <span class="skill-badge px-4 py-2 rounded-full">DBMS</span>
+       </div>
+      </div>
+      <div>
+       <h3 class="text-xl font-bold text-amber-900 mb-4">Tools &amp; Platforms</h3>
+       <div class="flex flex-wrap gap-3">
+        <span class="skill-badge px-4 py-2 rounded-full">VS Code</span> <span class="skill-badge px-4 py-2 rounded-full">Eclipse</span> <span class="skill-badge px-4 py-2 rounded-full">GitHub</span> <span class="skill-badge px-4 py-2 rounded-full">Canva</span>
+       </div>
+      </div>
+      <div>
+       <h3 class="text-xl font-bold text-amber-900 mb-4">AI &amp; Productivity Tools</h3>
+       <div class="flex flex-wrap gap-3">
+        <span class="skill-badge px-4 py-2 rounded-full">ChatGPT</span> <span class="skill-badge px-4 py-2 rounded-full">Claude</span> <span class="skill-badge px-4 py-2 rounded-full">Gamma</span>
+       </div>
+      </div>
+      <div>
+       <h3 class="text-xl font-bold text-amber-900 mb-4">Special Skills</h3>
+       <div class="flex flex-wrap gap-3">
+        <span class="skill-badge px-4 py-2 rounded-full">Prompt Engineering</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Internships Section -->
+   <section id="internships" class="py-20 px-6 w-full bg-amber-100 section-divider">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-amber-900 mb-12 section-title">Internships</h2>
+     <div class="space-y-6">
+      <div class="experience-card bg-white p-6 rounded-lg shadow-md">
+       <h3 class="text-xl font-bold text-amber-900">AI &amp; Machine Learning Intern</h3>
+       <p class="text-amber-800 font-semibold">CSC (Council for Skills and Competencies)</p>
+       <ul class="mt-4 space-y-2 text-amber-900">
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Worked on fundamentals of AI and ML</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Learned data preprocessing and model workflow basics</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Improved analytical thinking through hands-on tasks</span></li>
+       </ul>
+      </div>
+      <div class="experience-card bg-white p-6 rounded-lg shadow-md">
+       <h3 class="text-xl font-bold text-amber-900">Data Analytics Intern</h3>
+       <p class="text-amber-800 font-semibold">CodeC Technologies</p>
+       <ul class="mt-4 space-y-2 text-amber-900">
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Worked on data collection, cleaning, and visualization</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Analyzed datasets to generate insights</span></li>
+       </ul>
+      </div>
+      <div class="experience-card bg-white p-6 rounded-lg shadow-md">
+       <h3 class="text-xl font-bold text-amber-900">Prompt Engineering &amp; SkillCraft Internship</h3>
+       <p class="text-amber-800 font-semibold">SkillCraft</p>
+       <ul class="mt-4 space-y-2 text-amber-900">
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Learned AI tool usage and prompt structuring techniques</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Worked with AI-generated workflows and productivity tools</span></li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </section><!-- Projects Section -->
+   <section id="projects" class="py-20 px-6 w-full bg-gradient-to-b from-white to-amber-50">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-amber-900 mb-12 section-title">Projects</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-white border-2 border-amber-200 rounded-lg p-6 project-card">
+       <h3 class="text-xl font-bold text-amber-900 mb-2">Expense Tracker</h3>
+       <p class="text-amber-800 font-semibold mb-4">Java, MySQL</p>
+       <ul class="space-y-2 text-amber-900">
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Built an application to manage income and expenses</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Added features like add, update, delete, and view transactions</span></li>
+       </ul>
+      </div>
+      <div class="bg-white border-2 border-amber-200 rounded-lg p-6 project-card">
+       <h3 class="text-xl font-bold text-amber-900 mb-2">Personal Portfolio Website</h3>
+       <p class="text-amber-800 font-semibold mb-4">HTML, CSS, JavaScript</p>
+       <ul class="space-y-2 text-amber-900">
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Designed a responsive personal portfolio website</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Showcased skills, education, and projects</span></li>
+       </ul>
+      </div>
+      <div class="bg-white border-2 border-amber-200 rounded-lg p-6 project-card">
+       <h3 class="text-xl font-bold text-amber-900 mb-2">Tour de Tech</h3>
+       <p class="text-amber-800 font-semibold mb-4">AI/Web Project</p>
+       <ul class="space-y-2 text-amber-900">
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Developed a basic travel or tech exploration application</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Used AI assistance for project development</span></li>
+       </ul>
+      </div>
+      <div class="bg-white border-2 border-amber-200 rounded-lg p-6 project-card">
+       <h3 class="text-xl font-bold text-amber-900 mb-2">AI Exam Paper Generator</h3>
+       <p class="text-amber-800 font-semibold mb-4">AI/Concept</p>
+       <ul class="space-y-2 text-amber-900">
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Built a system concept that generates exam questions</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Uses AI-based logic for question generation</span></li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </section><!-- Certifications Section -->
+   <section id="certifications" class="py-20 px-6 w-full bg-amber-100 section-divider">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-amber-900 mb-12 section-title">Certifications &amp; Achievements</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="cert-badge p-4 rounded-lg text-center">
+       <p class="font-semibold text-amber-900">Deloitte</p>
+       <p class="text-sm text-amber-700">Data Analytics Job Simulation</p>
+      </div>
+      <div class="cert-badge p-4 rounded-lg text-center">
+       <p class="font-semibold text-amber-900">Infosys</p>
+       <p class="text-sm text-amber-700">Modern Python Challenge</p>
+      </div>
+      <div class="cert-badge p-4 rounded-lg text-center">
+       <p class="font-semibold text-amber-900">IBM</p>
+       <p class="text-sm text-amber-700">AI Foundations</p>
+      </div>
+      <div class="cert-badge p-4 rounded-lg text-center">
+       <p class="font-semibold text-amber-900">IBM</p>
+       <p class="text-sm text-amber-700">Cybersecurity Basics</p>
+      </div>
+      <div class="cert-badge p-4 rounded-lg text-center">
+       <p class="font-semibold text-amber-900">IBM</p>
+       <p class="text-sm text-amber-700">Professional Skills</p>
+      </div>
+      <div class="cert-badge p-4 rounded-lg text-center">
+       <p class="font-semibold text-amber-900">B10X</p>
+       <p class="text-sm text-amber-700">AI Tools Workshop</p>
+      </div>
+      <div class="cert-badge p-4 rounded-lg text-center">
+       <p class="font-semibold text-amber-900">B10X</p>
+       <p class="text-sm text-amber-700">Top 5 - MERN Stack Workshop</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20 px-6 w-full bg-gradient-to-b from-white to-amber-50">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-amber-900 mb-12 section-title">Get In Touch</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <!-- Contact Info -->
+      <div class="space-y-6">
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-amber-200 to-yellow-100 rounded-lg flex items-center justify-center">
+         <i data-lucide="mail" class="text-amber-800" style="width: 24px; height: 24px;"></i>
+        </div>
+        <div>
+         <p class="text-amber-700 font-semibold">Email</p><a href="mailto:jaggumahanthi.gayathri@gmail.com" class="text-amber-800 font-semibold hover:underline">jaggumahanthi.gayathri@gmail.com</a>
+        </div>
+       </div>
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-amber-200 to-yellow-100 rounded-lg flex items-center justify-center">
+         <i data-lucide="phone" class="text-amber-800" style="width: 24px; height: 24px;"></i>
+        </div>
+        <div>
+         <p class="text-amber-700 font-semibold">Phone</p>
+         <p class="text-amber-900 font-semibold">9493134929</p>
+        </div>
+       </div>
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-amber-200 to-yellow-100 rounded-lg flex items-center justify-center">
+         <i data-lucide="linkedin" class="text-amber-800" style="width: 24px; height: 24px;"></i>
+        </div>
+        <div>
+         <p class="text-amber-700 font-semibold">LinkedIn</p><a href="https://linkedin.com/in/gayathri-jaggumahanthi" target="_blank" rel="noopener noreferrer" class="text-amber-800 font-semibold hover:underline">linkedin.com/in/gayathri-jaggumahanthi</a>
+        </div>
+       </div>
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-amber-200 to-yellow-100 rounded-lg flex items-center justify-center">
+         <i data-lucide="github" class="text-amber-800" style="width: 24px; height: 24px;"></i>
+        </div>
+        <div>
+         <p class="text-amber-700 font-semibold">GitHub</p><a href="https://github.com/gayathri-586" target="_blank" rel="noopener noreferrer" class="text-amber-800 font-semibold hover:underline">github.com/gayathri-586</a>
+        </div>
+       </div>
+      </div><!-- Contact Form -->
+      <div>
+       <form id="contact-form" class="space-y-4 bg-gradient-to-br from-amber-50 to-yellow-50 p-6 rounded-lg border-2 border-amber-200">
+        <div>
+         <label for="form-name" class="block text-amber-900 font-semibold mb-2">Name</label> <input type="text" id="form-name" required class="w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:outline-none focus:border-amber-600 bg-white text-amber-900" placeholder="Your name">
+        </div>
+        <div>
+         <label for="form-email" class="block text-amber-900 font-semibold mb-2">Email</label> <input type="email" id="form-email" required class="w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:outline-none focus:border-amber-600 bg-white text-amber-900" placeholder="Your email">
+        </div>
+        <div>
+         <label for="form-message" class="block text-amber-900 font-semibold mb-2">Message</label> <textarea id="form-message" required rows="5" class="w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:outline-none focus:border-amber-600 bg-white text-amber-900" placeholder="Your message..."></textarea>
+        </div><button type="submit" class="w-full bg-gradient-to-r from-amber-800 to-yellow-700 text-white py-3 rounded-lg font-semibold hover:from-amber-900 hover:to-yellow-800 transition shadow-md">Send Message</button>
+        <div id="form-status" class="text-center text-sm"></div>
+       </form>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-gradient-to-r from-amber-900 to-yellow-800 text-white py-8 px-6">
+    <div class="max-w-6xl mx-auto text-center">
+     <p class="text-amber-100">© 2024 Gayathri Jaggumahanthi. All rights reserved.</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    let currentConfig = {
+      hero_tagline: "Java & SQL Enthusiast | Aspiring Software Engineer",
+      about_text: "Computer Science Engineering student with a strong foundation in Java, SQL, Object-Oriented Programming, and Data Structures & Algorithms concepts. Passionate about software development and problem-solving. Interested in building real-world applications and continuously improving technical skills through internships, projects, and self-learning."
+    };
+
+    const defaultConfig = {
+      hero_tagline: "Java & SQL Enthusiast | Aspiring Software Engineer",
+      about_text: "Computer Science Engineering student with a strong foundation in Java, SQL, Object-Oriented Programming, and Data Structures & Algorithms concepts. Passionate about software development and problem-solving. Interested in building real-world applications and continuously improving technical skills through internships, projects, and self-learning."
+    };
+
+    const elementSdkHandler = {
+      defaultConfig: defaultConfig,
+      onConfigChange: async (config) => {
+        document.getElementById('hero-tagline').textContent = config.hero_tagline || defaultConfig.hero_tagline;
+        document.getElementById('about-text').textContent = config.about_text || defaultConfig.about_text;
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['hero_tagline', config.hero_tagline || defaultConfig.hero_tagline],
+        ['about_text', config.about_text || defaultConfig.about_text]
+      ])
+    };
+
+    const dataSdkHandler = {
+      onDataChanged: (data) => {
+        console.log('Contact messages received:', data);
+      }
+    };
+
+    // Initialize SDKs
+    if (window.elementSdk) {
+      window.elementSdk.init(elementSdkHandler);
+    }
+
+    let dataInitialized = false;
+    
+    async function initializeDataSdk() {
+      if (window.dataSdk && !dataInitialized) {
+        const result = await window.dataSdk.init(dataSdkHandler);
+        if (result.isOk) {
+          dataInitialized = true;
+        }
+      }
+    }
+
+    initializeDataSdk();
+
+    // Contact Form Handler
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('form-name').value.trim();
+      const email = document.getElementById('form-email').value.trim();
+      const message = document.getElementById('form-message').value.trim();
+      const statusDiv = document.getElementById('form-status');
+
+      if (!name || !email || !message) {
+        statusDiv.innerHTML = '<span class="text-red-600">Please fill in all fields</span>';
+        return;
+      }
+
+      statusDiv.innerHTML = '<span class="text-amber-600">Sending...</span>';
+
+      if (window.dataSdk && dataInitialized) {
+        const result = await window.dataSdk.create({
+          name: name,
+          email: email,
+          message: message,
+          submitted_at: new Date().toISOString()
+        });
+
+        if (result.isOk) {
+          statusDiv.innerHTML = '<span class="text-green-600 font-semibold">✓ Message sent successfully!</span>';
+          document.getElementById('contact-form').reset();
+          setTimeout(() => {
+            statusDiv.innerHTML = '';
+          }, 4000);
+        } else {
+          statusDiv.innerHTML = '<span class="text-red-600">Failed to send message. Please try again.</span>';
+        }
+      }
+    });
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+  <style>
+    * {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .gradient-accent {
+      background: linear-gradient(135deg, #6b4423 0%, #8b5a2b 50%, #a0826d 100%);
+    }
+    .section-divider {
+      border-top: 1px solid #d4c5a9;
+    }
+    .skill-badge {
+      background: #f5f1e8;
+      border: 2px solid #c9b8a0;
+      color: #6b4423;
+      font-weight: 500;
+    }
+    .experience-card {
+      border-left: 5px solid #8b5a2b;
+      background: linear-gradient(to right, rgba(139, 90, 43, 0.05), transparent);
+      transition: all 0.3s ease;
+    }
+    .experience-card:hover {
+      box-shadow: 0 4px 16px rgba(107, 68, 35, 0.15);
+      transform: translateX(6px);
+    }
+    .cert-badge {
+      background: linear-gradient(135deg, #faf6f1 0%, #f5f1e8 100%);
+      border: 2px solid #d4c5a9;
+      transition: all 0.3s ease;
+    }
+    .cert-badge:hover {
+      border-color: #8b5a2b;
+      box-shadow: 0 4px 12px rgba(107, 68, 35, 0.2);
+      transform: translateY(-2px);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <div class="w-full h-full bg-white" id="body-element">
+   <!-- Navigation -->
+   <nav class="fixed top-0 w-full bg-gradient-to-r from-stone-50 to-amber-50 shadow-lg z-50 border-b-4 border-amber-900" id="navbar">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+     <h1 class="text-2xl font-bold bg-gradient-to-r from-amber-900 to-yellow-800 bg-clip-text text-transparent">Gayathri</h1>
+     <div class="flex gap-8">
+      <a href="#home" class="text-amber-900 hover:text-amber-700 font-semibold transition">Home</a> <a href="#about" class="text-amber-900 hover:text-amber-700 font-semibold transition">About</a> <a href="#education" class="text-amber-900 hover:text-amber-700 font-semibold transition">Education</a> <a href="#skills" class="text-amber-900 hover:text-amber-700 font-semibold transition">Skills</a> <a href="#internships" class="text-amber-900 hover:text-amber-700 font-semibold transition">Internships</a> <a href="#projects" class="text-amber-900 hover:text-amber-700 font-semibold transition">Projects</a> <a href="#contact" class="text-amber-900 hover:text-amber-700 font-semibold transition">Contact</a>
+     </div>
+    </div>
+   </nav><!-- Home Section -->
+   <section id="home" class="pt-32 pb-20 px-6 w-full gradient-accent text-white">
+    <div class="max-w-6xl mx-auto text-center">
+     <h1 class="text-6xl font-bold mb-4">Gayathri Jaggumahanthi</h1>
+     <p id="hero-title" class="text-2xl font-light mb-2">Computer Science Engineering Student</p>
+     <p id="hero-tagline" class="text-xl mb-8 opacity-90">Java &amp; SQL Enthusiast | Aspiring Software Engineer</p>
+     <div class="flex gap-4 justify-center">
+      <a href="#projects" class="bg-amber-100 text-amber-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-100 transition shadow-md">View Projects</a> <a href="#contact" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-amber-900 transition">Contact Me</a>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-20 px-6 w-full bg-gradient-to-b from-amber-50 to-white">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-amber-900 mb-6">About Me</h2>
+     <p id="about-text" class="text-lg text-amber-900 leading-relaxed">Computer Science Engineering student with a strong foundation in Java, SQL, Object-Oriented Programming, and Data Structures &amp; Algorithms concepts. Passionate about software development and problem-solving. Interested in building real-world applications and continuously improving technical skills through internships, projects, and self-learning.</p>
+     <div class="mt-8 flex gap-6">
+      <div class="flex items-center gap-3">
+       <i data-lucide="mail" class="text-amber-700" style="width: 24px; height: 24px;"></i> <a href="mailto:jaggumahanthi.gayathri@gmail.com" class="text-amber-700 hover:text-amber-900 hover:underline font-semibold">jaggumahanthi.gayathri@gmail.com</a>
+      </div>
+      <div class="flex items-center gap-3">
+       <i data-lucide="phone" class="text-amber-700" style="width: 24px; height: 24px;"></i> <span class="text-amber-900 font-semibold">9493134929</span>
+      </div>
+     </div>
+    </div>
+   </section><!-- Education Section -->
+   <section id="education" class="py-20 px-6 w-full bg-amber-100 section-divider">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-amber-900 mb-12">Education</h2>
+     <div class="space-y-8">
+      <div class="bg-gradient-to-r from-amber-50 to-yellow-50 p-6 rounded-lg shadow-md border-l-4 border-amber-900">
+       <h3 class="text-xl font-bold text-amber-900">B.Tech in Computer Science and Engineering</h3>
+       <p class="text-amber-800 font-semibold">CGPA: 8.26</p>
+       <p class="text-amber-700">NSRIET | 2023 – Present</p>
+      </div>
+      <div class="bg-gradient-to-r from-amber-50 to-yellow-50 p-6 rounded-lg shadow-md border-l-4 border-amber-900">
+       <h3 class="text-xl font-bold text-amber-900">Intermediate</h3>
+       <p class="text-amber-800 font-semibold">87%</p>
+       <p class="text-amber-700">Narayana Junior College | 2023</p>
+      </div>
+      <div class="bg-gradient-to-r from-amber-50 to-yellow-50 p-6 rounded-lg shadow-md border-l-4 border-amber-900">
+       <h3 class="text-xl font-bold text-amber-900">SSC</h3>
+       <p class="text-amber-800 font-semibold">99%</p>
+       <p class="text-amber-700">Mahathi High School | 2021</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Skills Section -->
+   <section id="skills" class="py-20 px-6 w-full bg-gradient-to-b from-white to-amber-50">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-amber-900 mb-12 section-title">Skills</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div>
+       <h3 class="text-xl font-bold text-amber-900 mb-4">Programming Languages</h3>
+       <div class="flex flex-wrap gap-3">
+        <span class="skill-badge px-4 py-2 rounded-full">Java</span> <span class="skill-badge px-4 py-2 rounded-full">SQL</span> <span class="skill-badge px-4 py-2 rounded-full">Python (Basic)</span>
+       </div>
+      </div>
+      <div>
+       <h3 class="text-xl font-bold text-amber-900 mb-4">Web Technologies</h3>
+       <div class="flex flex-wrap gap-3">
+        <span class="skill-badge px-4 py-2 rounded-full">HTML</span> <span class="skill-badge px-4 py-2 rounded-full">CSS</span> <span class="skill-badge px-4 py-2 rounded-full">JavaScript (Basic)</span>
+       </div>
+      </div>
+      <div>
+       <h3 class="text-xl font-bold text-amber-900 mb-4">Core Concepts</h3>
+       <div class="flex flex-wrap gap-3">
+        <span class="skill-badge px-4 py-2 rounded-full">OOP</span> <span class="skill-badge px-4 py-2 rounded-full">DSA</span> <span class="skill-badge px-4 py-2 rounded-full">DBMS</span>
+       </div>
+      </div>
+      <div>
+       <h3 class="text-xl font-bold text-amber-900 mb-4">Tools &amp; Platforms</h3>
+       <div class="flex flex-wrap gap-3">
+        <span class="skill-badge px-4 py-2 rounded-full">VS Code</span> <span class="skill-badge px-4 py-2 rounded-full">Eclipse</span> <span class="skill-badge px-4 py-2 rounded-full">GitHub</span> <span class="skill-badge px-4 py-2 rounded-full">Canva</span>
+       </div>
+      </div>
+      <div>
+       <h3 class="text-xl font-bold text-amber-900 mb-4">AI &amp; Productivity Tools</h3>
+       <div class="flex flex-wrap gap-3">
+        <span class="skill-badge px-4 py-2 rounded-full">ChatGPT</span> <span class="skill-badge px-4 py-2 rounded-full">Claude</span> <span class="skill-badge px-4 py-2 rounded-full">Gamma</span>
+       </div>
+      </div>
+      <div>
+       <h3 class="text-xl font-bold text-amber-900 mb-4">Special Skills</h3>
+       <div class="flex flex-wrap gap-3">
+        <span class="skill-badge px-4 py-2 rounded-full">Prompt Engineering</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Internships Section -->
+   <section id="internships" class="py-20 px-6 w-full bg-amber-100 section-divider">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-amber-900 mb-12 section-title">Internships</h2>
+     <div class="space-y-6">
+      <div class="experience-card bg-white p-6 rounded-lg shadow-md">
+       <h3 class="text-xl font-bold text-amber-900">AI &amp; Machine Learning Intern</h3>
+       <p class="text-amber-800 font-semibold">CSC (Council for Skills and Competencies)</p>
+       <ul class="mt-4 space-y-2 text-amber-900">
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Worked on fundamentals of AI and ML</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Learned data preprocessing and model workflow basics</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Improved analytical thinking through hands-on tasks</span></li>
+       </ul>
+      </div>
+      <div class="experience-card bg-white p-6 rounded-lg shadow-md">
+       <h3 class="text-xl font-bold text-amber-900">Data Analytics Intern</h3>
+       <p class="text-amber-800 font-semibold">CodeC Technologies</p>
+       <ul class="mt-4 space-y-2 text-amber-900">
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Worked on data collection, cleaning, and visualization</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Analyzed datasets to generate insights</span></li>
+       </ul>
+      </div>
+      <div class="experience-card bg-white p-6 rounded-lg shadow-md">
+       <h3 class="text-xl font-bold text-amber-900">Prompt Engineering &amp; SkillCraft Internship</h3>
+       <p class="text-amber-800 font-semibold">SkillCraft</p>
+       <ul class="mt-4 space-y-2 text-amber-900">
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Learned AI tool usage and prompt structuring techniques</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Worked with AI-generated workflows and productivity tools</span></li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </section><!-- Projects Section -->
+   <section id="projects" class="py-20 px-6 w-full bg-gradient-to-b from-white to-amber-50">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-amber-900 mb-12 section-title">Projects</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-white border-2 border-amber-200 rounded-lg p-6 project-card">
+       <h3 class="text-xl font-bold text-amber-900 mb-2">Expense Tracker</h3>
+       <p class="text-amber-800 font-semibold mb-4">Java, MySQL</p>
+       <ul class="space-y-2 text-amber-900">
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Built an application to manage income and expenses</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Added features like add, update, delete, and view transactions</span></li>
+       </ul>
+      </div>
+      <div class="bg-white border-2 border-amber-200 rounded-lg p-6 project-card">
+       <h3 class="text-xl font-bold text-amber-900 mb-2">Personal Portfolio Website</h3>
+       <p class="text-amber-800 font-semibold mb-4">HTML, CSS, JavaScript</p>
+       <ul class="space-y-2 text-amber-900">
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Designed a responsive personal portfolio website</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Showcased skills, education, and projects</span></li>
+       </ul>
+      </div>
+      <div class="bg-white border-2 border-amber-200 rounded-lg p-6 project-card">
+       <h3 class="text-xl font-bold text-amber-900 mb-2">Tour de Tech</h3>
+       <p class="text-amber-800 font-semibold mb-4">AI/Web Project</p>
+       <ul class="space-y-2 text-amber-900">
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Developed a basic travel or tech exploration application</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Used AI assistance for project development</span></li>
+       </ul>
+      </div>
+      <div class="bg-white border-2 border-amber-200 rounded-lg p-6 project-card">
+       <h3 class="text-xl font-bold text-amber-900 mb-2">AI Exam Paper Generator</h3>
+       <p class="text-amber-800 font-semibold mb-4">AI/Concept</p>
+       <ul class="space-y-2 text-amber-900">
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Built a system concept that generates exam questions</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-700 mt-1">•</span> <span>Uses AI-based logic for question generation</span></li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </section><!-- Certifications Section -->
+   <section id="certifications" class="py-20 px-6 w-full bg-amber-100 section-divider">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-amber-900 mb-12 section-title">Certifications &amp; Achievements</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="cert-badge p-4 rounded-lg text-center">
+       <p class="font-semibold text-amber-900">Deloitte</p>
+       <p class="text-sm text-amber-700">Data Analytics Job Simulation</p>
+      </div>
+      <div class="cert-badge p-4 rounded-lg text-center">
+       <p class="font-semibold text-amber-900">Infosys</p>
+       <p class="text-sm text-amber-700">Modern Python Challenge</p>
+      </div>
+      <div class="cert-badge p-4 rounded-lg text-center">
+       <p class="font-semibold text-amber-900">IBM</p>
+       <p class="text-sm text-amber-700">AI Foundations</p>
+      </div>
+      <div class="cert-badge p-4 rounded-lg text-center">
+       <p class="font-semibold text-amber-900">IBM</p>
+       <p class="text-sm text-amber-700">Cybersecurity Basics</p>
+      </div>
+      <div class="cert-badge p-4 rounded-lg text-center">
+       <p class="font-semibold text-amber-900">IBM</p>
+       <p class="text-sm text-amber-700">Professional Skills</p>
+      </div>
+      <div class="cert-badge p-4 rounded-lg text-center">
+       <p class="font-semibold text-amber-900">B10X</p>
+       <p class="text-sm text-amber-700">AI Tools Workshop</p>
+      </div>
+      <div class="cert-badge p-4 rounded-lg text-center">
+       <p class="font-semibold text-amber-900">B10X</p>
+       <p class="text-sm text-amber-700">Top 5 - MERN Stack Workshop</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20 px-6 w-full bg-gradient-to-b from-white to-amber-50">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-amber-900 mb-12 section-title">Get In Touch</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <!-- Contact Info -->
+      <div class="space-y-6">
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-amber-200 to-yellow-100 rounded-lg flex items-center justify-center">
+         <i data-lucide="mail" class="text-amber-800" style="width: 24px; height: 24px;"></i>
+        </div>
+        <div>
+         <p class="text-amber-700 font-semibold">Email</p><a href="mailto:jaggumahanthi.gayathri@gmail.com" class="text-amber-800 font-semibold hover:underline">jaggumahanthi.gayathri@gmail.com</a>
+        </div>
+       </div>
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-amber-200 to-yellow-100 rounded-lg flex items-center justify-center">
+         <i data-lucide="phone" class="text-amber-800" style="width: 24px; height: 24px;"></i>
+        </div>
+        <div>
+         <p class="text-amber-700 font-semibold">Phone</p>
+         <p class="text-amber-900 font-semibold">9493134929</p>
+        </div>
+       </div>
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-amber-200 to-yellow-100 rounded-lg flex items-center justify-center">
+         <i data-lucide="linkedin" class="text-amber-800" style="width: 24px; height: 24px;"></i>
+        </div>
+        <div>
+         <p class="text-amber-700 font-semibold">LinkedIn</p><a href="https://linkedin.com/in/gayathri-jaggumahanthi" target="_blank" rel="noopener noreferrer" class="text-amber-800 font-semibold hover:underline">linkedin.com/in/gayathri-jaggumahanthi</a>
+        </div>
+       </div>
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-amber-200 to-yellow-100 rounded-lg flex items-center justify-center">
+         <i data-lucide="github" class="text-amber-800" style="width: 24px; height: 24px;"></i>
+        </div>
+        <div>
+         <p class="text-amber-700 font-semibold">GitHub</p><a href="https://github.com/gayathri-586" target="_blank" rel="noopener noreferrer" class="text-amber-800 font-semibold hover:underline">github.com/gayathri-586</a>
+        </div>
+       </div>
+      </div><!-- Contact Form -->
+      <div>
+       <form id="contact-form" class="space-y-4 bg-gradient-to-br from-amber-50 to-yellow-50 p-6 rounded-lg border-2 border-amber-200">
+        <div>
+         <label for="form-name" class="block text-amber-900 font-semibold mb-2">Name</label> <input type="text" id="form-name" required class="w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:outline-none focus:border-amber-600 bg-white text-amber-900" placeholder="Your name">
+        </div>
+        <div>
+         <label for="form-email" class="block text-amber-900 font-semibold mb-2">Email</label> <input type="email" id="form-email" required class="w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:outline-none focus:border-amber-600 bg-white text-amber-900" placeholder="Your email">
+        </div>
+        <div>
+         <label for="form-message" class="block text-amber-900 font-semibold mb-2">Message</label> <textarea id="form-message" required rows="5" class="w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:outline-none focus:border-amber-600 bg-white text-amber-900" placeholder="Your message..."></textarea>
+        </div><button type="submit" class="w-full bg-gradient-to-r from-amber-800 to-yellow-700 text-white py-3 rounded-lg font-semibold hover:from-amber-900 hover:to-yellow-800 transition shadow-md">Send Message</button>
+        <div id="form-status" class="text-center text-sm"></div>
+       </form>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-gradient-to-r from-amber-900 to-yellow-800 text-white py-8 px-6">
+    <div class="max-w-6xl mx-auto text-center">
+     <p class="text-amber-100">© 2024 Gayathri Jaggumahanthi. All rights reserved.</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    let currentConfig = {
+      hero_tagline: "Java & SQL Enthusiast | Aspiring Software Engineer",
+      about_text: "Computer Science Engineering student with a strong foundation in Java, SQL, Object-Oriented Programming, and Data Structures & Algorithms concepts. Passionate about software development and problem-solving. Interested in building real-world applications and continuously improving technical skills through internships, projects, and self-learning."
+    };
+
+    const defaultConfig = {
+      hero_tagline: "Java & SQL Enthusiast | Aspiring Software Engineer",
+      about_text: "Computer Science Engineering student with a strong foundation in Java, SQL, Object-Oriented Programming, and Data Structures & Algorithms concepts. Passionate about software development and problem-solving. Interested in building real-world applications and continuously improving technical skills through internships, projects, and self-learning."
+    };
+
+    const elementSdkHandler = {
+      defaultConfig: defaultConfig,
+      onConfigChange: async (config) => {
+        document.getElementById('hero-tagline').textContent = config.hero_tagline || defaultConfig.hero_tagline;
+        document.getElementById('about-text').textContent = config.about_text || defaultConfig.about_text;
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['hero_tagline', config.hero_tagline || defaultConfig.hero_tagline],
+        ['about_text', config.about_text || defaultConfig.about_text]
+      ])
+    };
+
+    const dataSdkHandler = {
+      onDataChanged: (data) => {
+        console.log('Contact messages received:', data);
+      }
+    };
+
+    // Initialize SDKs
+    if (window.elementSdk) {
+      window.elementSdk.init(elementSdkHandler);
+    }
+
+    let dataInitialized = false;
+    
+    async function initializeDataSdk() {
+      if (window.dataSdk && !dataInitialized) {
+        const result = await window.dataSdk.init(dataSdkHandler);
+        if (result.isOk) {
+          dataInitialized = true;
+        }
+      }
+    }
+
+    initializeDataSdk();
+
+    // Contact Form Handler
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('form-name').value.trim();
+      const email = document.getElementById('form-email').value.trim();
+      const message = document.getElementById('form-message').value.trim();
+      const statusDiv = document.getElementById('form-status');
+
+      if (!name || !email || !message) {
+        statusDiv.innerHTML = '<span class="text-red-600">Please fill in all fields</span>';
+        return;
+      }
+
+      statusDiv.innerHTML = '<span class="text-gray-600">Sending...</span>';
+
+      if (window.dataSdk && dataInitialized) {
+        const result = await window.dataSdk.create({
+          name: name,
+          email: email,
+          message: message,
+          submitted_at: new Date().toISOString()
+        });
+
+        if (result.isOk) {
+          statusDiv.innerHTML = '<span class="text-green-600 font-semibold">✓ Message sent successfully!</span>';
+          document.getElementById('contact-form').reset();
+          setTimeout(() => {
+            statusDiv.innerHTML = '';
+          }, 4000);
+        } else {
+          statusDiv.innerHTML = '<span class="text-red-600">Failed to send message. Please try again.</span>';
+        }
+      }
+    });
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0b1de62b05d19bc',t:'MTc4MTM2MTgxOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
